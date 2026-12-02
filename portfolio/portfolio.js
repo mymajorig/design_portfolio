@@ -60,18 +60,39 @@ window.addEventListener('mousemove', (e) => {
   mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
 });
 
+let starsEnabled = localStorage.getItem('bgStarsEnabled') !== 'false';
+
 function animateStars() {
+  if (!starsEnabled) return;
   requestAnimationFrame(animateStars);
   stars.rotation.y += (mouseX * 0.3 - stars.rotation.y) * 0.05;
   stars.rotation.x += (mouseY * 0.3 - stars.rotation.x) * 0.05;
   starsRenderer.render(starsScene, starsCamera);
 }
-animateStars();
 
 window.addEventListener('resize', () => {
   starsCamera.aspect = window.innerWidth / window.innerHeight;
   starsCamera.updateProjectionMatrix();
   starsRenderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// background toggle: hides the canvas and stops the render loop entirely
+// (rather than just hiding it) so it's not wasting cycles while off
+const bgToggle = document.getElementById('bg-toggle');
+
+function applyStarsEnabled() {
+  starsContainer.style.display = starsEnabled ? '' : 'none';
+  bgToggle.setAttribute('aria-pressed', String(starsEnabled));
+  bgToggle.classList.toggle('is-off', !starsEnabled);
+}
+applyStarsEnabled();
+if (starsEnabled) animateStars();
+
+bgToggle.addEventListener('click', () => {
+  starsEnabled = !starsEnabled;
+  localStorage.setItem('bgStarsEnabled', String(starsEnabled));
+  applyStarsEnabled();
+  if (starsEnabled) animateStars();
 });
 
 // SPINNING WIREFRAME CUBE

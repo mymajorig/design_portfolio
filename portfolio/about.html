@@ -37,53 +37,316 @@
         <div class="contact-row">
             <a href="https://www.linkedin.com/in/phoebe-taylor1" target="_blank" rel="noopener" class="contact-link">
                 <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                <span>linkedin.com/in/phoebe-taylor1</span>
+                <span>Connect with me on LinkedIn!</span>
             </a>
             <a href="mailto:phoebe.t@wustl.edu" class="contact-link">
                 <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
                 <span>phoebe.t@wustl.edu</span>
             </a>
+            <a href="#favorites-group" class="jump-button">
+                Down here!
+                <svg class="jump-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.59-5.58L4 12l8 8 8-8z"/></svg>
+            </a>
         </div>
       </div>
     </section>
 
-    <h2 class="favorites-intro-heading">when I'm not designing...</h2>
+    <div class="favorites-group" id="favorites-group">
+      <h2 class="favorites-intro-heading">when I'm not designing...</h2>
 
-    <section class="about-block favorites-block">
-      <h2 class="favorites-heading">I'll be watching movies like:</h2>
-      <div class="favorites-row">
-        <div class="favorite-card" style="--card-hover-accent: var(--cobalt)">
-          <img class="favorite-cover" src="images/thor.jpeg" alt="Favorite movie poster placeholder">
-        </div>
-        <div class="favorite-card" style="--card-hover-accent: var(--raspberry)">
-          <img class="favorite-cover" src="images/underland.jpeg" alt="Favorite movie poster placeholder">
-        </div>
-        <div class="favorite-card" style="--card-hover-accent: var(--gold)">
-          <img class="favorite-cover" src="images/sinners.jpeg" alt="Favorite movie poster placeholder">
-        </div>
-        <div class="favorite-card" style="--card-hover-accent: var(--plum)">
-          <img class="favorite-cover" src="images/barbie2.jpg" alt="Favorite movie poster placeholder">
+      <div class="mode-switcher">
+        <span class="mode-switcher-label">Mode</span>
+        <div class="mode-switcher-buttons">
+          <button class="mode-button is-active" type="button" data-mode="offset">Offset Shelf</button>
+          <button class="mode-button" type="button" data-mode="scrapbook">Scrapbook</button>
+          <button class="mode-button" type="button" data-mode="stubs">Stubs &amp; Spines</button>
         </div>
       </div>
-    </section>
 
-    <section class="about-block favorites-block">
-      <h2 class="favorites-heading">I'll be reading and writing books like:</h2>
-      <div class="favorites-row">
-        <div class="favorite-card" style="--card-hover-accent: var(--emerald)">
-          <img class="favorite-cover" src="images/babel.jpeg" alt="Favorite book cover placeholder">
-        </div>
-        <div class="favorite-card" style="--card-hover-accent: var(--mustard)">
-          <img class="favorite-cover" src="images/the_deep.jpg" alt="Favorite book cover placeholder">
-        </div>
-        <div class="favorite-card" style="--card-hover-accent: var(--lavender)">
-          <img class="favorite-cover" src="images/carrie-soto.jpeg" alt="Favorite book cover placeholder">
-        </div>
-        <div class="favorite-card" style="--card-hover-accent: var(--sky-blue)">
-          <img class="favorite-cover" src="images/history-of-sound.jpeg" alt="Favorite book cover placeholder">
-        </div>
+      <!-- MODE A: Offset Shelf — a mounted photo with its own colored backing
+           card peeking out behind it, alternating tilt, caption below -->
+      <div class="mode-panel is-active is-visible" data-panel="offset">
+        <section class="about-block favorites-block">
+          <div class="favorites-content">
+          <h2 class="favorites-heading">I'll be watching movies like:</h2>
+          <div class="favorites-row">
+            <div class="favorite-card" style="--favorite-color: var(--cobalt)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/thor.jpeg" alt="Thor: Ragnarok poster">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">Thor: Ragnarok</h3>
+                <p class="favorite-blurb">Thunder, humor, and a glow-up.</p>
+              </div>
+            </div>
+            <div class="favorite-card" style="--favorite-color: var(--raspberry)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/underland.jpeg" alt="Alice in Wonderland poster">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">Alice in Wonderland</h3>
+                <p class="favorite-blurb">Moody and a little strange.</p>
+              </div>
+            </div>
+            <div class="favorite-card" style="--favorite-color: var(--gold)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/sinners.jpeg" alt="Sinners poster">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">Sinners</h3>
+                <p class="favorite-blurb">Soulful, stylish, unforgettable.</p>
+              </div>
+            </div>
+            <div class="favorite-card" style="--favorite-color: var(--plum)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/barbie2.jpg" alt="Barbie Princess Charm School poster">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">Barbie Princess Charm School</h3>
+                <p class="favorite-blurb">Comfort movie, no notes.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="about-block favorites-block">
+          <div class="favorites-content">
+          <h2 class="favorites-heading">I'll be reading and writing books like:</h2>
+          <div class="favorites-row">
+            <div class="favorite-card" style="--favorite-color: var(--emerald)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/babel.jpeg" alt="Babel book cover">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">Babel</h3>
+                <p class="favorite-blurb">Words as magic, and a big ethical punch.</p>
+              </div>
+            </div>
+            <div class="favorite-card" style="--favorite-color: var(--mustard)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/the_deep.jpg" alt="The Deep book cover">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">The Deep</h3>
+                <p class="favorite-blurb">Quietly haunting.</p>
+              </div>
+            </div>
+            <div class="favorite-card" style="--favorite-color: var(--lavender)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/carrie-soto.jpeg" alt="Carrie Soto Is Back book cover">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">Carrie Soto Is Back</h3>
+                <p class="favorite-blurb">Ambition with zero apologies.</p>
+              </div>
+            </div>
+            <div class="favorite-card" style="--favorite-color: var(--sky-blue)">
+              <div class="favorite-photo-wrap">
+                <div class="favorite-backing"></div>
+                <div class="favorite-mat">
+                  <img class="favorite-cover" src="images/history-of-sound.jpeg" alt="The History of Sound book cover">
+                </div>
+              </div>
+              <div class="favorite-caption">
+                <h3 class="favorite-title">The History of Sound</h3>
+                <p class="favorite-blurb">Soft, slow, and lingering.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- MODE B: Scrapbook — each card is a photo + caption in one mounted
+           frame, overlapping in a pile with washi tape and a hard colored
+           shadow; hover pulls a card to the front -->
+      <div class="mode-panel" data-panel="scrapbook">
+        <section class="about-block favorites-block">
+          <div class="favorites-content">
+          <h2 class="favorites-heading">I'll be watching movies like:</h2>
+          <div class="scrap-row">
+            <div class="scrap-card scrap-card--film" style="--favorite-color: var(--cobalt); --tilt: -6deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/thor.jpeg" alt="Thor: Ragnarok poster"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">Thor: Ragnarok</h3>
+                <p class="favorite-blurb">Thunder, humor, and a glow-up.</p>
+              </div>
+            </div>
+            <div class="scrap-card scrap-card--film" style="--favorite-color: var(--raspberry); --tilt: 5deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/underland.jpeg" alt="Alice in Wonderland poster"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">Alice in Wonderland</h3>
+                <p class="favorite-blurb">Moody and a little strange.</p>
+              </div>
+            </div>
+            <div class="scrap-card scrap-card--film" style="--favorite-color: var(--gold); --tilt: -4deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/sinners.jpeg" alt="Sinners poster"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">Sinners</h3>
+                <p class="favorite-blurb">Soulful, stylish, unforgettable.</p>
+              </div>
+            </div>
+            <div class="scrap-card scrap-card--film" style="--favorite-color: var(--plum); --tilt: 6deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/barbie2.jpg" alt="Barbie Princess Charm School poster"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">Barbie Princess Charm School</h3>
+                <p class="favorite-blurb">Comfort movie, no notes.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="about-block favorites-block">
+          <div class="favorites-content">
+          <h2 class="favorites-heading">I'll be reading and writing books like:</h2>
+          <div class="scrap-row">
+            <div class="scrap-card" style="--favorite-color: var(--emerald); --tilt: -5deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/babel.jpeg" alt="Babel book cover"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">Babel</h3>
+                <p class="favorite-blurb">Words as magic, and a big ethical punch.</p>
+              </div>
+            </div>
+            <div class="scrap-card" style="--favorite-color: var(--mustard); --tilt: 6deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/the_deep.jpg" alt="The Deep book cover"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">The Deep</h3>
+                <p class="favorite-blurb">Quietly haunting.</p>
+              </div>
+            </div>
+            <div class="scrap-card" style="--favorite-color: var(--lavender); --tilt: -4deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/carrie-soto.jpeg" alt="Carrie Soto Is Back book cover"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">Carrie Soto Is Back</h3>
+                <p class="favorite-blurb">Ambition with zero apologies.</p>
+              </div>
+            </div>
+            <div class="scrap-card" style="--favorite-color: var(--sky-blue); --tilt: 5deg;">
+              <span class="scrap-tape"></span>
+              <div class="scrap-photo"><img class="scrap-cover" src="images/history-of-sound.jpeg" alt="The History of Sound book cover"></div>
+              <div class="scrap-text">
+                <h3 class="favorite-title">The History of Sound</h3>
+                <p class="favorite-blurb">Soft, slow, and lingering.</p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- MODE C: Stubs & Spines — movies become ticket stubs in a 2-col
+           grid; books become spines on a shelf that open a cover on click -->
+      <div class="mode-panel" data-panel="stubs">
+        <section class="about-block favorites-block">
+          <div class="favorites-content">
+          <h2 class="favorites-heading">I'll be watching movies like:</h2>
+          <div class="stub-grid">
+            <div class="stub-card" style="--favorite-color: var(--cobalt)">
+              <div class="stub-thumb"><img src="images/thor.jpeg" alt="Thor: Ragnarok poster"></div>
+              <div class="stub-text">
+                <h3 class="favorite-title">Thor: Ragnarok</h3>
+                <p class="favorite-blurb">Thunder, humor, and a glow-up.</p>
+              </div>
+              <span class="stub-divider"></span>
+              <span class="stub-tab"></span>
+            </div>
+            <div class="stub-card" style="--favorite-color: var(--raspberry)">
+              <div class="stub-thumb"><img src="images/underland.jpeg" alt="Alice in Wonderland poster"></div>
+              <div class="stub-text">
+                <h3 class="favorite-title">Alice in Wonderland</h3>
+                <p class="favorite-blurb">Moody and a little strange.</p>
+              </div>
+              <span class="stub-divider"></span>
+              <span class="stub-tab"></span>
+            </div>
+            <div class="stub-card" style="--favorite-color: var(--gold)">
+              <div class="stub-thumb"><img src="images/sinners.jpeg" alt="Sinners poster"></div>
+              <div class="stub-text">
+                <h3 class="favorite-title">Sinners</h3>
+                <p class="favorite-blurb">Soulful, stylish, unforgettable.</p>
+              </div>
+              <span class="stub-divider"></span>
+              <span class="stub-tab"></span>
+            </div>
+            <div class="stub-card" style="--favorite-color: var(--plum)">
+              <div class="stub-thumb"><img src="images/barbie2.jpg" alt="Barbie Princess Charm School poster"></div>
+              <div class="stub-text">
+                <h3 class="favorite-title">Barbie Princess Charm School</h3>
+                <p class="favorite-blurb">Comfort movie, no notes.</p>
+              </div>
+              <span class="stub-divider"></span>
+              <span class="stub-tab"></span>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="about-block favorites-block">
+          <div class="favorites-content">
+          <h2 class="favorites-heading">I'll be reading and writing books like:</h2>
+          <div class="shelf-wrap">
+            <div class="shelf-stack">
+              <div class="shelf-display">
+                <div class="shelf-reveal-card" style="--favorite-color: var(--emerald)">
+                  <img id="shelf-reveal-img" src="images/babel.jpeg" alt="Babel book cover">
+                </div>
+                <div class="shelf-spines">
+                  <button class="spine is-active" type="button" style="--favorite-color: var(--emerald)"
+                    data-img="images/babel.jpeg" data-title="Babel" data-author="R.F. Kuang"
+                    data-blurb="Words as magic, and a big ethical punch.">Babel</button>
+                  <button class="spine" type="button" style="--favorite-color: var(--mustard)"
+                    data-img="images/the_deep.jpg" data-title="The Deep" data-author="Rivers Solomon"
+                    data-blurb="Quietly haunting.">The Deep</button>
+                  <button class="spine" type="button" style="--favorite-color: var(--lavender)"
+                    data-img="images/carrie-soto.jpeg" data-title="Carrie Soto Is Back" data-author="Taylor Jenkins Reid"
+                    data-blurb="Ambition with zero apologies.">Carrie Soto Is Back</button>
+                  <button class="spine" type="button" style="--favorite-color: var(--sky-blue)"
+                    data-img="images/history-of-sound.jpeg" data-title="The History of Sound" data-author="Ben Shattuck"
+                    data-blurb="Soft, slow, and lingering.">The History of Sound</button>
+                </div>
+              </div>
+              <div class="shelf-baseline"></div>
+            </div>
+            <div class="shelf-reveal-text">
+              <h3 class="favorite-title" id="shelf-reveal-title">Babel</h3>
+              <p class="shelf-reveal-author" id="shelf-reveal-author">R.F. Kuang</p>
+              <p class="favorite-blurb" id="shelf-reveal-blurb">Words as magic, and a big ethical punch.</p>
+            </div>
+          </div>
+          </div>
+        </section>
+      </div>
+    </div>
 
     <script type="module" src="about.js"></script>
   </body>

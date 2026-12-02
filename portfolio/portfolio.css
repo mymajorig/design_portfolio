@@ -143,8 +143,8 @@ h3{
 }
 
 .contact-icon{
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   fill: var(--black);
   transition: fill 0.3s ease;
 }
@@ -188,6 +188,39 @@ nav a{
   text-decoration: none;
   color: var(--black);
   transition: color 0.3s ease;
+}
+
+/* toggles the star-field background off/on — filled star = currently on */
+.bg-toggle{
+  appearance: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid var(--black);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.bg-toggle:hover{
+  background-color: color-mix(in srgb, var(--black) 10%, transparent);
+}
+
+.bg-toggle-icon{
+  width: 14px;
+  height: 14px;
+  fill: var(--black);
+  stroke: var(--black);
+  stroke-width: 1.5px;
+  transition: fill 0.2s ease;
+}
+
+.bg-toggle.is-off .bg-toggle-icon{
+  fill: none;
 }
 
 #stars-container {

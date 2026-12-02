@@ -2,6 +2,10 @@
     box-sizing: border-box;
 }
 
+html{
+    scroll-behavior: smooth;
+}
+
 body{
     margin: 0;
     min-height: 100vh;
@@ -137,12 +141,53 @@ nav {
     border: 1.5px solid var(--black);
 }
 
-.about-text h1{
+.about-heading-row{
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
     margin: 0 0 var(--space-sm);
+}
+
+.about-text h1{
+    margin: 0;
     font-family: var(--sans-serif-font);
     font-size: clamp(3rem, 6vw, 5rem);
     letter-spacing: var(--tracking-caps);
     line-height: var(--leading-tight);
+}
+
+/* square wireframe button, same outline-only look as the unselected mode
+   buttons — jumps straight down to the favorites section */
+.jump-button{
+    appearance: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+    width: fit-content;
+    border: 2px solid var(--black);
+    border-radius: 4px;
+    padding: 0.4rem 0.9rem;
+    background-color: color-mix(in srgb, var(--cobalt) 35%, var(--white));
+    color: var(--black);
+    font-family: var(--sans-serif-font);
+    font-weight: bold;
+    font-size: 0.85rem;
+    letter-spacing: var(--tracking-text);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.jump-button:hover{
+    background-color: transparent;
+    color: var(--black);
+}
+
+.jump-arrow{
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
 }
 
 .about-text p{
@@ -188,16 +233,36 @@ nav {
     fill: var(--sky-blue);
 }
 
-/* sits above both the movies and books sections, introducing the pair */
+/* groups the intro heading with its two sections as one rhythm, independent
+   of the bigger gap that separates this whole group from the intro above —
+   this replaces the old negative-margin "pull it closer" hacks, which fought
+   the body gap unpredictably and read as uneven spacing */
+/* border-top + padding makes this group read as its own section, the same
+   divider treatment used around .project-meta, rather than just floating
+   under the about-intro block */
+.favorites-group{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: var(--space-xl);
+    border-top: 2px solid var(--black);
+    padding-top: var(--space-xl);
+    scroll-margin-top: 6rem;
+}
+
+/* sits above both the movies and books sections, introducing the pair —
+   sized and spaced to match .about-text h1 so the two headings feel like
+   one type system */
 .favorites-intro-heading{
     align-self: flex-start;
-    width: min(1100px, 100%);
+    width: min(700px, 100%);
     margin: 0;
-    margin-bottom: calc(-1 * var(--space-xl));
     text-align: left;
     font-family: var(--sans-serif-font);
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    letter-spacing: var(--tracking-wide);
+    font-size: clamp(3rem, 6vw, 5rem);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
     line-height: var(--leading-tight);
 }
 
@@ -208,87 +273,461 @@ nav {
 .favorites-block{
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: var(--space-lg);
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    padding: 0 3rem;
+    padding: var(--space-md) 3rem;
 }
 
-/* pulls the books section slightly closer to the movies section above it */
-.favorites-block + .favorites-block{
-    margin-top: calc(-1 * var(--space-sm));
+/* heading and its row/grid/shelf each center independently within the
+   full-bleed block — the row/grid keeps whatever width it naturally wants
+   (so cards stay centered as their own group), and the heading is
+   center-aligned text, so the two always read as aligned regardless of how
+   wide that mode's row happens to be */
+.favorites-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    width: 100%;
 }
 
 .favorites-heading{
-    align-self: flex-start;
     margin: 0;
+    text-align: center;
     font-family: var(--serif-font);
-    font-size: clamp(1rem, 4vw, 1.3rem);
-    letter-spacing: var(--tracking-display);
+    font-size: clamp(1.25rem, 4vw, 1.6rem);
+    letter-spacing: var(--tracking-text);
     line-height: var(--leading-tight);
 }
 
 .favorites-row{
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 2.5rem;
-    width: 100%;
+    gap: 3rem;
 }
 
-/* a slightly uneven shelf — alternating vertical offsets and tilt direction
-   so the row doesn't look like a rigid grid */
-.favorite-card:nth-child(4n+1){ margin-top: 0; --tilt: 8deg; }
-.favorite-card:nth-child(4n+2){ margin-top: 1.75rem; --tilt: -7deg; }
-.favorite-card:nth-child(4n+3){ margin-top: -0.75rem; --tilt: 9deg; }
-.favorite-card:nth-child(4n+4){ margin-top: 1rem; --tilt: -6deg; }
+/* books row (always the 2nd section in a mode panel) gets a little extra
+   breathing room between covers */
+.mode-panel section:nth-of-type(2) .favorites-row{
+    gap: 4.5rem;
+}
 
-/* each "cover" is a slightly-rotated 3d plane: a wireframe back face offset
-   behind it that fills with the card's accent color on hover, echoing the
-   project-grid cards' outline-to-fill hover elsewhere on the site */
+/* one even grid line — the only variation left is alternating tilt, so the
+   row reads as a deliberate system instead of scattered offsets */
+.favorite-card:nth-child(odd){ --tilt: 6deg; }
+.favorite-card:nth-child(even){ --tilt: -6deg; }
+
 .favorite-card{
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: min(240px, 19vw);
+}
+
+.favorite-photo-wrap{
     position: relative;
-    width: min(180px, 15vw);
-    aspect-ratio: 2 / 3;
-    perspective: 900px;
-}
-
-.favorite-card::before{
-    content: "";
-    position: absolute;
-    top: 10px;
-    left: 10px;
     width: 100%;
-    height: 100%;
-    border: 1.5px solid var(--black);
-    background-color: transparent;
-    transform: rotateY(var(--tilt));
-    transition: background-color 0.3s ease;
-    pointer-events: none;
+    aspect-ratio: 2 / 3;
 }
 
-.favorite-card:hover::before{
-    background-color: color-mix(in srgb, var(--card-hover-accent) 55%, transparent);
+/* a solid card in this favorite's own accent color, peeking out from behind
+   the mounted photo — each card keeps its own color (set inline via
+   --favorite-color), just no longer only on hover */
+.favorite-backing{
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--favorite-color, var(--raspberry)) 55%, var(--white));
+    transform: rotate(var(--tilt)) translate(8px, 8px);
+    transition: transform 0.35s ease;
+}
+
+/* the photo itself — just a thin white outline hugging the image edge,
+   not a thick matted border */
+.favorite-mat{
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--tilt));
+    transition: transform 0.35s ease;
 }
 
 .favorite-cover{
     display: block;
-    position: relative;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border: 1.5px solid var(--black);
-    transform: rotateY(var(--tilt));
-    transition: transform 0.3s ease;
-    backface-visibility: hidden;
+    border: 2px solid var(--black);
+    box-shadow: 0 4px 10px rgba(30, 30, 30, 0.2);
 }
 
-/* on hover the front face settles flat and slides off its back face,
-   widening the gap that's filling in with color */
-.favorite-card:hover .favorite-cover{
-    transform: rotateY(0deg) translate(-6px, -6px);
+/* hover straightens the poster back to flat; the backing stays in sync so
+   the two don't visually separate */
+.favorite-card:hover .favorite-backing{
+    transform: rotate(0deg) translate(8px, 8px);
+}
+
+.favorite-card:hover .favorite-mat{
+    transform: rotate(0deg);
+}
+
+.favorite-caption{
+    text-align: left;
+}
+
+.favorite-title{
+    margin: 0 0 0.2rem;
+    font-family: var(--serif-font);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: var(--tracking-text);
+    line-height: var(--leading-tight);
+}
+
+.favorite-blurb{
+    margin: 0;
+    font-family: var(--serif-font);
+    font-style: italic;
+    font-size: 0.85rem;
+    letter-spacing: var(--tracking-text);
+    line-height: var(--leading-normal);
+    color: color-mix(in srgb, var(--black) 65%, transparent);
+}
+
+/* mode switcher: 3 buttons, one active at a time, toggled by about.js */
+.mode-switcher{
+    align-self: flex-start;
+    width: min(1100px, 100%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.mode-switcher-label{
+    font-family: var(--sans-serif-font);
+    font-size: 0.85rem;
+    letter-spacing: var(--tracking-caps);
+    color: color-mix(in srgb, var(--black) 55%, transparent);
+}
+
+.mode-switcher-buttons{
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.mode-button{
+    appearance: none;
+    cursor: pointer;
+    background-color: var(--white);
+    border: 3px solid var(--black);
+    border-radius: 6px;
+    padding: 0.6rem 1.5rem;
+    font-family: var(--sans-serif-font);
+    font-weight: bold;
+    font-size: 0.95rem;
+    letter-spacing: var(--tracking-text);
+    color: var(--black);
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.mode-button.is-active{
+    color: var(--black);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--black) 25%, transparent);
+    transform: translate(-2px, -2px);
+}
+
+/* each mode gets its own pastel accent (same color-mix-with-white formula
+   used on the cards) instead of one uniform active color — hover uses that
+   same accent at full strength, so the hover color previews the fill */
+.mode-button[data-mode="offset"]:hover{
+    color: var(--cobalt);
+}
+
+.mode-button[data-mode="offset"].is-active{
+    background-color: color-mix(in srgb, var(--cobalt) 35%, var(--white));
+}
+
+.mode-button[data-mode="scrapbook"]:hover{
+    color: var(--raspberry);
+}
+
+.mode-button[data-mode="scrapbook"].is-active{
+    background-color: color-mix(in srgb, var(--raspberry) 35%, var(--white));
+}
+
+.mode-button[data-mode="stubs"]:hover{
+    color: var(--gold);
+}
+
+.mode-button[data-mode="stubs"].is-active{
+    background-color: color-mix(in srgb, var(--gold) 35%, var(--white));
+}
+
+/* only the active mode's markup is shown; the other two stay in the DOM but
+   hidden, so switching is instant with no re-render. the opacity transition
+   (toggled by .is-visible, with the display swap delayed in JS to match)
+   gives the same small fade used on page-to-page nav clicks. */
+.mode-panel{
+    display: none;
+    flex-direction: column;
+    gap: var(--space-xl);
+    width: 100%;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.mode-panel.is-active{
+    display: flex;
+}
+
+.mode-panel.is-active.is-visible{
+    opacity: 1;
+}
+
+/* --- Scrapbook mode: each card is a self-contained "photo + caption" unit
+   (a light, slightly see-through mount), overlapping in a pile with washi
+   tape and a hard colored shadow; hover pulls a card to the front --- */
+.scrap-row{
+    display: flex;
+    align-items: flex-start;
+}
+
+.scrap-card{
+    position: relative;
+    width: min(240px, 19vw);
+    margin-left: -3.75rem;
+    transform: rotate(var(--tilt));
+    box-shadow: 7px 7px 0 color-mix(in srgb, var(--favorite-color, var(--raspberry)) 55%, var(--white));
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: color-mix(in srgb, var(--white) 75%, transparent);
+    backdrop-filter: blur(6px);
+    border: 2px solid var(--black);
+}
+
+/* books pile (2nd section) overlaps less than the movies pile, so the
+   cards read as more spread out */
+.mode-panel section:nth-of-type(2) .scrap-card:not(:first-child){
+    margin-left: -1.75rem;
+}
+
+.scrap-card:first-child{
+    margin-left: 0;
+}
+
+.scrap-card:hover{
+    transform: rotate(0deg) translateY(-8px);
+    z-index: 5;
+}
+
+.scrap-photo{
+    width: 100%;
+    aspect-ratio: 2 / 2.6;
+    border-bottom: 2px solid var(--black);
+}
+
+.scrap-cover{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scrap-text{
+    padding: 0.85rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* movie cards get a filmstrip frame around just the photo: a dark band with
+   sprocket holes down each side, so they read as frames of film even though
+   the rest of the card has gone light/transparent */
+.scrap-card--film .scrap-photo{
+    padding: 0 12px;
+    background-color: var(--black);
+    background-image:
+        radial-gradient(circle, var(--white) 2.5px, transparent 2.5px),
+        radial-gradient(circle, var(--white) 2.5px, transparent 2.5px);
+    background-size: 12px 20px;
+    background-position: 0 2px, 100% 2px;
+    background-repeat: repeat-y;
+}
+
+/* a little strip of "tape" holding each card up, tilted against the card */
+.scrap-tape{
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 50px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-5deg);
+    background-color: color-mix(in srgb, var(--favorite-color, var(--raspberry)) 55%, var(--white));
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    opacity: 0.9;
+    z-index: 2;
+}
+
+/* --- Stubs & Spines mode: movies become ticket-stub rows in a 2-col grid --- */
+.stub-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2.5rem;
+    width: min(700px, 100%);
+}
+
+.stub-card{
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid var(--black);
+    min-height: 130px;
+}
+
+.stub-thumb{
+    flex: 0 0 90px;
+}
+
+.stub-thumb img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stub-text{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 1rem 1.25rem;
+}
+
+.stub-divider{
+    width: 0;
+    border-left: 1.5px dashed color-mix(in srgb, var(--black) 35%, transparent);
+    margin: 0.75rem 0;
+}
+
+.stub-tab{
+    flex: 0 0 16px;
+    background-color: color-mix(in srgb, var(--favorite-color, var(--raspberry)) 55%, var(--white));
+}
+
+/* --- Stubs & Spines mode: books become spines on a shelf; clicking one
+   swaps the cover + details shown above --- */
+/* the stack (book + spines + baseline) sizes to its own content and sits
+   centered in the block; the caption left-aligns under the stack's left
+   edge — i.e. under the book, not spanning the whole centered width */
+.shelf-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.shelf-stack{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.shelf-display{
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    min-height: 300px;
+}
+
+.shelf-reveal-card{
+    position: relative;
+    width: 200px;
+    flex-shrink: 0;
+    aspect-ratio: 2 / 3;
+    transform: rotate(-4deg);
+}
+
+.shelf-reveal-card::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--favorite-color, var(--raspberry)) 55%, var(--white));
+    transform: translate(8px, 8px);
+}
+
+.shelf-reveal-card img{
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid var(--black);
+    box-shadow: 0 4px 10px rgba(30, 30, 30, 0.2);
+}
+
+.shelf-reveal-text{
+    width: 200px;
+}
+
+.shelf-reveal-author{
+    margin: 0 0 0.6rem;
+    font-family: var(--serif-font);
+    font-size: 0.85rem;
+    letter-spacing: var(--tracking-text);
+    color: color-mix(in srgb, var(--black) 60%, transparent);
+}
+
+.shelf-spines{
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.spine{
+    appearance: none;
+    cursor: pointer;
+    border: 2px solid var(--black);
+    background-color: var(--favorite-color, var(--raspberry));
+    color: var(--white);
+    font-family: var(--sans-serif-font);
+    font-weight: bold;
+    letter-spacing: var(--tracking-text);
+    font-size: 0.85rem;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    padding: 1.1rem 0.6rem;
+    transition: transform 0.2s ease;
+}
+
+/* varying heights so the row reads as a real shelf, not a uniform grid */
+.spine:nth-child(4n+1){ height: 250px; }
+.spine:nth-child(4n+2){ height: 215px; }
+.spine:nth-child(4n+3){ height: 275px; }
+.spine:nth-child(4n+4){ height: 230px; }
+
+.spine:hover{
+    transform: translateY(-6px);
+}
+
+.spine.is-active{
+    outline: 3px solid var(--black);
+    outline-offset: 2px;
+}
+
+.shelf-baseline{
+    height: 10px;
+    width: 100%;
+    background-color: var(--black);
 }
 
 /* stack image above text once the row gets cramped */
@@ -313,9 +752,13 @@ nav {
         align-self: center;
     }
 
+    .favorites-group{
+        gap: var(--space-lg);
+    }
+
     .favorites-block{
         gap: var(--space-md);
-        padding: var(--space-xl) 0;
+        padding: var(--space-lg) 0;
     }
 
     .favorites-row{
@@ -323,13 +766,39 @@ nav {
     }
 
     .favorite-card{
-        width: min(120px, 28vw);
+        width: min(140px, 28vw);
     }
 
-    .favorite-card:nth-child(4n+2),
-    .favorite-card:nth-child(4n+3),
-    .favorite-card:nth-child(4n+4){
-        margin-top: 0.75rem;
+    .favorite-title{
+        font-size: 0.9rem;
+    }
+
+    .favorite-blurb{
+        font-size: 0.8rem;
+    }
+
+    .scrap-card{
+        width: min(130px, 26vw);
+        margin-left: -2rem;
+    }
+
+    .stub-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .shelf-wrap{
+        width: 100%;
+    }
+
+    .shelf-display{
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 0;
+    }
+
+    .shelf-spines{
+        max-width: 100%;
+        overflow-x: auto;
     }
 }
 
