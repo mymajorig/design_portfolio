@@ -128,7 +128,7 @@ h3{
 
 .contact-row{
   display: flex;
-  gap: 1.25rem;
+  gap: 2.25rem;
   margin-top: 0.5rem;
 }
 
@@ -143,8 +143,8 @@ h3{
 }
 
 .contact-icon{
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   fill: var(--black);
   transition: fill 0.3s ease;
 }
